@@ -1,0 +1,22 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install Apktool
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y wget
+        wget https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool -O apktool
+        wget https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar -O apktool.jar
+        chmod +x apktool
+    - name: Build APK
+      run: |
+        ./apktool b . -o SMSDeath.apk
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: SMSDeath-APK
+        path: SMSDeath.apk
