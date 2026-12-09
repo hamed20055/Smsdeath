@@ -2,11 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.death.sms">
 
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.SEND_SMS" />
 
     <application
-        android:label="SMS Death"
-        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        android:label="SMS Death">
         <activity
             android:name=".MainActivity"
             android:exported="true">
